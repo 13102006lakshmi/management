@@ -1,0 +1,73 @@
+# Employee Management System
+
+employees = []
+
+def add_employee():
+    emp_id = input("Enter Employee ID: ")
+    name = input("Enter Name: ")
+    age = input("Enter Age: ")
+    salary = input("Enter Salary: ")
+    
+    employee = {
+        "ID": emp_id,
+        "Name": name,
+        "Age": age,
+        "Salary": salary
+    }
+    
+    employees.append(employee)
+    print("Employee added successfully!\n")
+
+
+def display_employees():
+    if not employees:
+        print("No employees found.\n")
+    else:
+        print("\nEmployee Details:")
+        for emp in employees:
+            print(emp)
+        print()
+
+
+def search_employee():
+    emp_id = input("Enter Employee ID to search: ")
+    for emp in employees:
+        if emp["ID"] == emp_id:
+            print("Employee Found:", emp, "\n")
+            return
+    print("Employee not found.\n")
+
+
+def delete_employee():
+    emp_id = input("Enter Employee ID to delete: ")
+    for emp in employees:
+        if emp["ID"] == emp_id:
+            employees.remove(emp)
+            print("Employee deleted successfully!\n")
+            return
+    print("Employee not found.\n")
+
+
+# Main Menu
+while True:
+    print("1. Add Employee")
+    print("2. Display Employees")
+    print("3. Search Employee")
+    print("4. Delete Employee")
+    print("5. Exit")
+    
+    choice = input("Enter your choice: ")
+    
+    if choice == '1':
+        add_employee()
+    elif choice == '2':
+        display_employees()
+    elif choice == '3':
+        search_employee()
+    elif choice == '4':
+        delete_employee()
+    elif choice == '5':
+        print("Exiting program...")
+        break
+    else:
+        print("Invalid choice! Try again.\n")
